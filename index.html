@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Employees only.</title>
+  <link rel="icon" href="./art/answer-gem.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .gate { width: min(100%, 352px); margin-inline: auto; }
+    .gate label { display: block; margin-bottom: 6px; font-weight: 700; }
+    .gate input { min-width: 0; font-size: max(16px, 1rem); }
+    .gate .primary { margin-top: 12px; }
+    .gate-message:not(:empty), .gate-noscript {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .gate-message { color: var(--gold); }
+    .gate-hint { margin-top: 6px; color: var(--muted); }
+  </style>
+  <script type="module" src="./gate.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stone-bevel">
+        <stop stop-color="#403743"/>
+        <stop offset=".16" stop-color="#a39a9c"/>
+        <stop offset=".32" stop-color="#827b81"/>
+        <stop offset=".75" stop-color="#6b636f"/>
+        <stop offset=".94" stop-color="#403743"/>
+        <stop offset="1" stop-color="#aaa0a2"/>
+      </linearGradient>
+      <filter id="stone-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".35 .28" numOctaves="3" seed="8" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <pattern id="stone-courses" width="20" height="184" patternUnits="userSpaceOnUse">
+        <rect width="20" height="184" fill="url(#stone-bevel)"/>
+        <rect width="20" height="184" fill="#8a8087" filter="url(#stone-grain)" opacity=".48"/>
+        <path d="M1 1 6 3 17 1v14l-4 4L5 9ZM2 68l10-6 4 4-8 10-5 18ZM5 138l10-8 3 12-6 13-7 4Z" fill="#bbb0b4" opacity=".22"/>
+        <path d="m0 52 5-2 6 3 6-2 3 1v5l-4-1-5 3-6-3-5 2Zm0 67 5 1 4-3 8 3 3-1v5l-4 1-7-3-4 3-5-1Zm0 61 5 1 5-3 5 2 5-1v5H0Z" fill="#3c333f"/>
+        <path d="m1 59 4-1 6 3 5-3 3 1M1 126l4 1 4-3 7 3 3-1M1 1l4 1 4-1h10" fill="none" stroke="#bab0b1" stroke-opacity=".69" stroke-linecap="round"/>
+        <path d="m2 17 5 3-1 4 7 4 4-1m-1 47-5 5 2 5-6 4-1 5m-5 53 6 2 3 6-1 6 7 5" fill="none" stroke="#433a46" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m4 16 5 3m5 8 4-1m-4 55-2 1m-3 7-1 4m0 55 2 3m1 11 4 3" fill="none" stroke="#b8aeb0" stroke-opacity=".62" stroke-linecap="round"/>
+        <path d="M13 8h1M3 36h1m12 9h1m-8 21h1m5 29h1m-11 8h1m8 7h1m-4 23h1m-6 6h1m8 33h1" stroke="#403746" stroke-width="1.4" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  </svg>
+  <div class="shell">
+    <svg class="stone-edge left" aria-hidden="true" focusable="false">
+      <rect width="100%" height="100%" fill="url(#stone-courses)"/>
+    </svg>
+    <svg class="stone-edge right" aria-hidden="true" focusable="false">
+      <rect width="100%" height="100%" fill="url(#stone-courses)"/>
+    </svg>
+    <header class="masthead">
+      <div class="wordmark">
+        <svg class="crest" viewBox="0 0 32 36" aria-hidden="true" focusable="false">
+          <path d="m16 2 13 7v16l-13 9-13-9V9Z" fill="#42313b" stroke="#d39b69" stroke-width="1.5"/>
+          <path d="m16 6 9 5v12l-9 6-9-6V11Z" fill="#282735" stroke="#a56f58"/>
+          <path d="M16 10a3.6 3.6 0 0 0-2 6.6L13 23h6l-1-6.4a3.6 3.6 0 0 0-2-6.6Z" fill="#9af0b7"/>
+        </svg>
+      </div>
+    </header>
+    <main class="gate">
+      <div class="pick-intro">
+        <img class="comic-art team-art" src="./art/team.jpg" alt="" width="704" height="352">
+        <h1 class="display">Employees only.</h1>
+        <p>This area is for paid* employees. What's the code word?</p>
+        <p class="pick-fine-print">*Not paid.</p>
+      </div>
+      <form id="gate-form" hidden>
+        <label for="code-word">Code word</label>
+        <input id="code-word" class="text-entry" type="text" required autocomplete="off"
+          autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="gate-hint gate-message">
+      </form>
+      <p id="gate-hint" class="gate-hint">Hint: It's a place on the map. You named it. We wish you hadn't.</p>
+      <button id="gate-submit" class="primary" type="submit" form="gate-form" hidden>Let me in</button>
+      <p id="gate-message" class="gate-message" role="alert"></p>
+      <p id="gate-status" class="visually-hidden" role="status"></p>
+      <noscript><p class="gate-noscript">Enable JavaScript to unlock the site.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
